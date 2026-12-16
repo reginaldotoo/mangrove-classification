@@ -1,6 +1,6 @@
 # Mangrove Classification Pipeline Configuration
 # Paths are inside the Docker container: mount your data folder at /data.
-# Usage: python classify_mangroves.py --config config.yaml
+# Usage: python Script.py --config config.yaml
 
 data:
   training_polygons: /data/Training/Training 2024.shp

@@ -12,7 +12,7 @@ from rasterio.transform import from_origin
 from shapely.geometry import box
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / 'classify_mangroves.py'
+SCRIPT = ROOT / 'Script.py'
 N_BANDS = 16            # same band count as the Landsat 9 stacks
 SIZE = 60               # pixels per side
 PIXEL = 30              # metres

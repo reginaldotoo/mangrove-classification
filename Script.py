@@ -6,9 +6,9 @@ using Sentinel-2 and Landsat 9 feature stacks, with polygon-based stratified
 splitting, post-processing, and accuracy assessment.
 
 Usage:
-    python classify_mangroves.py --config config.yaml
-    python classify_mangroves.py --config config.yaml --run L9_SR
-    python classify_mangroves.py --config config.yaml --no-wandb
+    python Script.py --config config.yaml
+    python Script.py --config config.yaml --run L9_SR
+    python Script.py --config config.yaml --no-wandb
 """
 
 import argparse
