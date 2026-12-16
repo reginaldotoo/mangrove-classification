@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY classify_mangroves.py config.yaml ./
+COPY Script.py config.yaml ./
 
 # Mount your data folder at /data (see config.yaml for the expected layout)
-CMD ["python", "classify_mangroves.py", "--config", "config.yaml"]
+CMD ["python", "Script.py", "--config", "config.yaml"]

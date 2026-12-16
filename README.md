@@ -40,13 +40,13 @@ cd mangrove-classification
 pip install -r requirements.txt
 
 # Run all datasets and classifiers
-python classify_mangroves.py --config config.yaml
+python Script.py --config config.yaml
 
 # Run a single dataset
-python classify_mangroves.py --config config.yaml --run L9_SR
+python Script.py --config config.yaml --run L9_SR
 
 # Run without W&B tracking
-python classify_mangroves.py --config config.yaml --no-wandb
+python Script.py --config config.yaml --no-wandb
 
 # Docker
 docker build -t mangrove-classification .
@@ -84,7 +84,7 @@ Training runs log to [Weights & Biases](https://wandb.ai):
 
 ```bash
 wandb login
-python classify_mangroves.py --config config.yaml
+python Script.py --config config.yaml
 ```
 
 
@@ -137,7 +137,7 @@ The tests build a small synthetic feature stack and training polygons, run the f
 
 | File | Description |
 |------|-------------|
-| `classify_mangroves.py` | Full classification pipeline |
+| `Script.py` | Full classification pipeline |
 | `config.yaml` | All parameters and file paths |
 | `Export_All_Feature_Stacks_2024.js` | Google Earth Engine export script |
 | `Training.zip` | Training polygon shapefiles |
