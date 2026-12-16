@@ -40,23 +40,38 @@ cd mangrove-classification
 pip install -r requirements.txt
 
 # Run all datasets and classifiers
-python Script.py --config config.yaml
+python classify_mangroves.py --config config.yaml
 
 # Run a single dataset
-python Script.py --config config.yaml --run L9_SR
+python classify_mangroves.py --config config.yaml --run L9_SR
 
 # Run without W&B tracking
-python Script.py --config config.yaml --no-wandb
+python classify_mangroves.py --config config.yaml --no-wandb
 
 # Docker
 docker build -t mangrove-classification .
-docker run -v /path/to/data:/data mangrove-classification \
-    python Script.py --config config.yaml
+docker run -v /path/to/data:/data mangrove-classification
 ```
+
+## Data layout
+
+`config.yaml` expects this layout in the folder you mount at `/data` (unzip `Training.zip` there; export the feature stacks with `Export_All_Feature_Stacks_2024.js` in Google Earth Engine):
+
+```
+data/
+├── Training/Training 2024.shp
+└── Images/
+    ├── L9_SR_Feature_Stack_2024.tif
+    ├── L9_TOA_Feature_Stack_2024.tif
+    ├── S2_SR_Feature_Stack_2024.tif
+    └── S2_TOA_Feature_Stack_2024.tif
+```
+
+To run without Docker, copy `config.yaml` and change the paths to your local folders.
 
 ## Configuration
 
-All parameters are in `config.yaml` — no hardcoded paths or magic numbers in the code. Hyperparameters, file paths, post-processing settings, and W&B config are all in one place.
+All parameters are in `config.yaml`: file paths, sampling, classifier hyperparameters, post-processing and W&B settings.
 
 ## Experiment Tracking
 
@@ -69,7 +84,7 @@ Training runs log to [Weights & Biases](https://wandb.ai):
 
 ```bash
 wandb login
-python Script.py --config config.yaml
+python classify_mangroves.py --config config.yaml
 ```
 
 
@@ -83,13 +98,25 @@ python Script.py --config config.yaml
 | 4  | Mangroves | Red |
 
 
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests build a small synthetic feature stack and training polygons, run the full pipeline (all three classifiers, post-processing and reports) and check the outputs. They also check that `config.yaml` contains every section the script reads. GitHub Actions runs them on every push, then builds the Docker image.
+
+## Files
+
 | File | Description |
 |------|-------------|
-| `Script.py` | Full classification pipeline |
+| `classify_mangroves.py` | Full classification pipeline |
 | `config.yaml` | All parameters and file paths |
 | `Export_All_Feature_Stacks_2024.js` | Google Earth Engine export script |
 | `Training.zip` | Training polygon shapefiles |
 | `Dockerfile` | Containerized execution |
-| `.github/workflows/` | CI for build verification |
+| `tests/` | End-to-end test on synthetic data |
+| `.github/workflows/` | CI: tests, then Docker build |
 
 
